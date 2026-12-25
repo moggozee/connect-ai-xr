@@ -130,8 +130,20 @@ test('check: a browser that cannot start is said out loud, not a silent success'
 
 test('every npx command we print names the GitHub repository, not a free npm name', () => {
   const said = [cli('help').stdout, cli('new').stdout, cli('new', 'orrery', path.join(tmp('say'), 'a')).stdout, cli('doctor').stdout].join('\n');
-  assert.deepEqual([...said.matchAll(/npx (?!github:wonseokjung\/connect-ai-xr\b)\S+/g)].map((m) => m[0]), []);
-  assert.match(said, /npx github:wonseokjung\/connect-ai-xr serve/);
+  assert.deepEqual([...said.matchAll(/npx (?!--allow-git=root github:wonseokjung\/connect-ai-xr\b)\S+/g)].map((m) => m[0]), []);
+  assert.match(said, /npx --allow-git=root github:wonseokjung\/connect-ai-xr serve/);
+});
+
+test('every GitHub command we show opens on npm 12 too (--allow-git=root)', () => {
+  const bare = [];
+  const look = (d) => { for (const e of fs.readdirSync(d, {withFileTypes: true})) {
+    const f = path.join(d, e.name);
+    if (/^(\.|node_modules$|tests$|CHANGELOG)/.test(e.name)) continue;
+    if (e.isDirectory()) look(f);
+    else if (/\.(md|mjs|js|json|html)$/.test(e.name) && /npx(<\/i>|\.cmd)?( -y| --yes)? github:/.test(fs.readFileSync(f, 'utf8'))) bare.push(path.relative(KIT, f));
+  } };
+  look(KIT);
+  assert.deepEqual(bare, []);
 });
 
 test('serve: https certificate for this computer (openssl)', {skip: !serve.haveOpenssl() && 'no openssl'}, () => {

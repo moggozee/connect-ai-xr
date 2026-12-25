@@ -10,10 +10,10 @@
 **Say one sentence to your coding agent. Get an XR app that opens on Meta Quest, and in 3D on any computer or phone.**
 
 ```bash
-npx github:wonseokjung/connect-ai-xr install-skill
+npx --allow-git=root github:wonseokjung/connect-ai-xr install-skill
 ```
 
-This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-xr install-skill`.
+This line downloads from GitHub, so it needs [Git](https://git-scm.com).
 
 Paste that line into Claude Code, Codex, Antigravity or Cursor and ask it to install. Then say: "Make me an XR app for my Quest, a showroom for my product." Needs [Node.js](https://nodejs.org) 18+. No API key, no game engine.
 
@@ -52,7 +52,7 @@ All drawn in code, no image or model files. Shown here on a laptop, no headset.
 
 1. On your computer, same Wi-Fi as the headset:
    ```bash
-   npx github:wonseokjung/connect-ai-xr demo
+   npx --allow-git=root github:wonseokjung/connect-ai-xr demo
    ```
 2. In the Meta Quest Browser, type the `https://192.168...` address it prints (with the s). The first time, tap Advanced, then Proceed: it's your own computer.
 3. Press Enter VR or Enter AR. Thumb and index finger together is a click.
@@ -73,7 +73,7 @@ Made a 3D page somewhere else, like Google AI Studio? Bring it in and your agent
 <!-- team:start -->
 ## CONNECT AI LAB's AI Agent Team (14) · ELDO Browser
 
-I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx github:wonseokjung/eldo`).
+I build AI agents in the open, one by one. Grab the one you need, or browse and hire all 14 with [ELDO Browser](https://eldobrowser.com) and [`wonseokjung/eldo`](https://github.com/wonseokjung/eldo) (`npx --allow-git=root github:wonseokjung/eldo`).
 
 <table>
 <tr><td width="34%" valign="top"><b>ELDO Browser · Open-Source Hub</b><br><a href="https://eldobrowser.com"><code>eldobrowser.com</code></a> · <a href="https://github.com/wonseokjung/eldo"><code>eldo</code></a></td><td valign="top">The free Browser for AI Agents (Apple Notarized macOS &amp; Windows). Sign in once; AI agents work in isolated gold spaces and hand off auth and payments to you.</td></tr>
@@ -96,7 +96,7 @@ I build AI agents in the open, one by one. Grab the one you need, or browse and 
 
 ---
 
-All commands: `npx github:wonseokjung/connect-ai-xr help`. To see what your computer has: `doctor`.
+All commands: `npx --allow-git=root github:wonseokjung/connect-ai-xr help`. To see what your computer has: `doctor`.
 
 License: MIT + Commons Clause. The code is open to read (source available) but not for resale. Use it, change it and share it for your own business and channel; the XR apps you make with it are yours. The one thing you can't do: sell this tool itself, or sell a paid service or course whose value comes entirely or mostly from it. The bundled three.js stays under its own MIT license. Details in [LICENSE](LICENSE) and [NOTICE.md](NOTICE.md).
 
