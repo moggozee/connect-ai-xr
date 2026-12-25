@@ -118,6 +118,16 @@ test('serve: hidden files (.env, .git) and a sibling folder stay private on the 
   } finally { s.close(); }
 });
 
+test('serve: a folder with a Korean name opens, and the server stays up', async () => {
+  const app = path.join(tmp('ko'), 'app');
+  fs.mkdirSync(path.join(app, '전시장'), {recursive: true});
+  fs.writeFileSync(path.join(app, 'index.html'), 'home');
+  fs.writeFileSync(path.join(app, '전시장', 'index.html'), 'hall');
+  const code = `const s = await (await import(${JSON.stringify(new URL('../lib/serve.mjs', import.meta.url).href)})).start(${JSON.stringify(app)}, {port: 9650, https: false, host: '127.0.0.1'}); const r = await fetch(s.local + encodeURI('전시장')); console.log(r.status, await r.text()); process.exit(0);`;
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', code], {encoding: 'utf8', timeout: 15000});
+  assert.match(r.stdout, /200 hall/, r.stderr.slice(0, 300));
+});
+
 test('check: a browser that cannot start is said out loud, not a silent success', {skip: process.platform === 'win32' && 'needs a shell script'}, () => {
   const d = tmp('dead');
   const dead = path.join(d, 'chrome');
