@@ -99,6 +99,41 @@ test('serve: pages, the kit vendor fallback, 404 and no way out of the folder', 
   } finally { s.close(); }
 });
 
+test('serve: hidden files (.env, .git) and a sibling folder stay private on the Wi-Fi', async () => {
+  const d = tmp('hidden');
+  const app = path.join(d, 'my-app');
+  fs.mkdirSync(path.join(app, '.git'), {recursive: true});
+  fs.mkdirSync(path.join(d, 'my-app-private'));
+  fs.writeFileSync(path.join(app, 'index.html'), 'home');
+  fs.writeFileSync(path.join(app, '.env'), 'secret');
+  fs.writeFileSync(path.join(app, '.git', 'config'), 'secret');
+  fs.writeFileSync(path.join(d, 'my-app-private', 'notes.txt'), 'secret');
+  const s = await serve.start(app, {port: 9630, https: false, host: '127.0.0.1'});
+  try {
+    assert.equal((await get(s.local)).body, 'home');
+    for (const u of ['.env', '.git/config', '%2Eenv', '..%2Fmy-app-private%2Fnotes.txt', '..%5Cmy-app-private%5Cnotes.txt', 'vendor/..%2F.env']) {
+      const r = await get(s.local + u);
+      assert.ok(r.status >= 400 && r.body !== 'secret', `${u} -> ${r.status}`);
+    }
+  } finally { s.close(); }
+});
+
+test('check: a browser that cannot start is said out loud, not a silent success', {skip: process.platform === 'win32' && 'needs a shell script'}, () => {
+  const d = tmp('dead');
+  const dead = path.join(d, 'chrome');
+  fs.writeFileSync(dead, '#!/bin/sh\necho "Running as root without --no-sandbox is not supported" >&2\nexit 1\n', {mode: 0o755});
+  const r = newProject('orrery', path.join(d, 'app'));
+  const c = spawnSync(process.execPath, [path.join(KIT, 'bin', 'cli.mjs'), 'check', r.dir], {encoding: 'utf8', timeout: 30000, env: {...process.env, NO_COLOR: '1', CHROME_PATH: dead}});
+  assert.equal(c.status, 1, c.stdout + c.stderr);
+  assert.match(c.stderr, /no-sandbox is not supported/);
+});
+
+test('every npx command we print names the GitHub repository, not a free npm name', () => {
+  const said = [cli('help').stdout, cli('new').stdout, cli('new', 'orrery', path.join(tmp('say'), 'a')).stdout, cli('doctor').stdout].join('\n');
+  assert.deepEqual([...said.matchAll(/npx (?!github:wonseokjung\/connect-ai-xr\b)\S+/g)].map((m) => m[0]), []);
+  assert.match(said, /npx github:wonseokjung\/connect-ai-xr serve/);
+});
+
 test('serve: https certificate for this computer (openssl)', {skip: !serve.haveOpenssl() && 'no openssl'}, () => {
   const home = tmp('cert');
   const old = process.env.CONNECT_AI_HOME;
