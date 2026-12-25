@@ -13,6 +13,8 @@
 npx github:wonseokjung/connect-ai-xr install-skill
 ```
 
+This line downloads from GitHub, so it needs [Git](https://git-scm.com). If npm 12 answers `EALLOWGIT`, allow this one download: `npx --allow-git=root github:wonseokjung/connect-ai-xr install-skill`.
+
 Paste that line into Claude Code, Codex, Antigravity or Cursor and ask it to install. Then say: "Make me an XR app for my Quest, a showroom for my product." Needs [Node.js](https://nodejs.org) 18+. No API key, no game engine.
 
 Free textbook (AI Night School XR, 7 prompts, in Korean): https://www.aicitybuilders.com/yahak/xr/
